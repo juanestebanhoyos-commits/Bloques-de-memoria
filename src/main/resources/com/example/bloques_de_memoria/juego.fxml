@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Placeholder: el diseño real lo hace otro compañero. -->
+<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.bloques_de_memoria.controller.JuegoController">
+    <Label text="Tablero (placeholder)"/>
+</VBox>
