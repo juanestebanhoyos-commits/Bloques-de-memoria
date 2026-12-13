@@ -8,7 +8,6 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- Placeholder: el diseño real lo hace otro compañero. -->
 <VBox alignment="CENTER" spacing="15.0" xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.example.bloques_de_memoria.controller.JuegoController">
     <padding>
@@ -25,7 +24,6 @@
 
     <HBox alignment="CENTER" spacing="10.0">
         <Button onAction="#onNuevaPartida" text="Nueva partida"/>
-        <!-- Pendiente: guardado y cargado (otro compañero). -->
         <Button disable="true" text="Guardar partida"/>
         <Button disable="true" text="Continuar partida"/>
     </HBox>
