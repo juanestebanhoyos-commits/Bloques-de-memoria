@@ -35,5 +35,8 @@ build/
 ### VS Code ###
 .vscode/
 
+### Partida guardada ###
+partida_guardada.ser
+
 ### Mac OS ###
 .DS_Store
