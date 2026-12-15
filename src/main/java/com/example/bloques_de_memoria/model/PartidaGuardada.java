@@ -5,16 +5,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Instantánea serializable del estado de una {@link Partida}.
- * <p>
- * Es lo que realmente se escribe en el archivo binario (.ser). Guarda exactamente lo que
- * pide el enunciado: el nivel, el símbolo de cada bloque en su posición, qué bloques ya están
- * emparejados, las parejas encontradas y el número de intentos.
- * <p>
- * No depende de JavaFX ni de la clase {@code Partida}: así el formato del archivo queda
- * separado de la lógica del juego.
- */
+
 public class PartidaGuardada implements Serializable {
 
     @Serial
