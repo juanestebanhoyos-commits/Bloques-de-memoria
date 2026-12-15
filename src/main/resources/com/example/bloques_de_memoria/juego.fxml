@@ -1,32 +1,91 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<VBox alignment="CENTER" spacing="15.0" xmlns:fx="http://javafx.com/fxml"
+<VBox prefWidth="1000.0" styleClass="raiz" xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.example.bloques_de_memoria.controller.JuegoController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
-    </padding>
 
-    <HBox alignment="CENTER" spacing="15.0">
-        <ComboBox fx:id="cbNivel"/>
-        <Label fx:id="lblIntentos" text="Intentos: 0"/>
-        <Label fx:id="lblParejas" text="Parejas: 0/0"/>
+    <!-- Encabezado: título, nivel y acciones -->
+    <HBox alignment="CENTER_LEFT" spacing="24.0" styleClass="encabezado">
+        <padding>
+            <Insets bottom="18.0" left="28.0" right="28.0" top="16.0"/>
+        </padding>
+
+        <Group>
+            <SVGPath styleClass="cerebro"
+                     content="M32 56 C28 56 26 54 25 51 C20 52 14 48 14 42 C9 40 7 34 10 29 C7 24 10 17 16 16 C17 9 25 6 29 10 C30 9.5 31 10 32 11 C33 10 34 9.5 35 10 C39 6 47 9 48 16 C54 17 57 24 54 29 C57 34 55 40 50 42 C50 48 44 52 39 51 C38 54 36 56 32 56 Z M32 11 L32 56 M25 51 C25 45 20 44 20 38 M39 51 C39 45 44 44 44 38 M16 16 C20 17 22 20 21 24 C19 26 14 26 10 29 M48 16 C44 17 42 20 43 24 C45 26 50 26 54 29 M29 10 C28 15 25 17 24 22 M35 10 C36 15 39 17 40 22"/>
+        </Group>
+
+        <VBox spacing="10.0">
+            <Label styleClass="titulo" text="Bloques de memoria"/>
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Label styleClass="etiqueta-nivel" text="Nivel:"/>
+                <ComboBox fx:id="cbNivel" styleClass="combo-nivel"/>
+
+                <Button onAction="#onNuevaPartida" styleClass="boton-primario" text="Nueva partida">
+                    <graphic>
+                        <SVGPath styleClass="icono" content="M4 3 L13 8 L4 13 Z"/>
+                    </graphic>
+                </Button>
+
+                <!-- Se habilita solo entre intentos (lo controla JuegoController) -->
+                <Button fx:id="btnGuardar" onAction="#onGuardarPartida" styleClass="boton-secundario"
+                        text="Guardar partida">
+                    <graphic>
+                        <SVGPath styleClass="icono" fillRule="EVEN_ODD"
+                                 content="M2 1 L12 1 L15 4 L15 14 Q15 15 14 15 L2 15 Q1 15 1 14 L1 2 Q1 1 2 1 Z M4 2.5 L4 5.5 L11 5.5 L11 2.5 Z M4 9 L4 13.5 L12 13.5 L12 9 Z"/>
+                    </graphic>
+                </Button>
+
+                <Button onAction="#onContinuarPartida" styleClass="boton-secundario" text="Continuar partida">
+                    <graphic>
+                        <SVGPath styleClass="icono-trazo"
+                                 content="M15 2.7 L15 6.7 L11 6.7 M13.7 10 A6 6 0 1 1 12.2 3.8 L15 6.7"/>
+                    </graphic>
+                </Button>
+            </HBox>
+        </VBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Group>
+            <SVGPath styleClass="cerebro" scaleX="1.4" scaleY="1.4"
+                     content="M32 56 C28 56 26 54 25 51 C20 52 14 48 14 42 C9 40 7 34 10 29 C7 24 10 17 16 16 C17 9 25 6 29 10 C30 9.5 31 10 32 11 C33 10 34 9.5 35 10 C39 6 47 9 48 16 C54 17 57 24 54 29 C57 34 55 40 50 42 C50 48 44 52 39 51 C38 54 36 56 32 56 Z M32 11 L32 56 M25 51 C25 45 20 44 20 38 M39 51 C39 45 44 44 44 38 M16 16 C20 17 22 20 21 24 C19 26 14 26 10 29 M48 16 C44 17 42 20 43 24 C45 26 50 26 54 29 M29 10 C28 15 25 17 24 22 M35 10 C36 15 39 17 40 22"/>
+        </Group>
     </HBox>
 
-    <GridPane fx:id="tablero" alignment="CENTER" hgap="5.0" vgap="5.0"/>
+    <!-- Cuerpo: estado de la partida, mensaje del turno, tablero y leyenda -->
+    <VBox alignment="TOP_CENTER" spacing="14.0" styleClass="cuerpo" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets bottom="20.0" left="24.0" right="24.0" top="14.0"/>
+        </padding>
 
-    <HBox alignment="CENTER" spacing="10.0">
-        <Button onAction="#onNuevaPartida" text="Nueva partida"/>
-        <Button disable="true" text="Guardar partida"/>
-        <Button disable="true" text="Continuar partida"/>
-    </HBox>
+        <HBox alignment="CENTER" spacing="36.0" styleClass="barra-info">
+            <Label fx:id="lblNivelActual" text="Nivel actual - Fácil"/>
+            <Label fx:id="lblIntentos" text="Intentos - 0"/>
+            <Label fx:id="lblParejas" text="Parejas - 0 de 0"/>
+        </HBox>
 
-    <Label fx:id="lblMensaje"/>
+        <Label fx:id="lblMensaje" styleClass="mensaje"/>
+
+        <GridPane fx:id="tablero" alignment="CENTER" hgap="12.0" vgap="12.0"/>
+
+        <HBox alignment="CENTER" maxWidth="-Infinity" spacing="10.0" styleClass="leyenda">
+            <Label styleClass="leyenda-oculto" text="?"/>
+            <Label styleClass="leyenda-texto" text="Oculto"/>
+            <Label styleClass="leyenda-volteado" text="&#9670;"/>
+            <Label styleClass="leyenda-texto" text="Volteado"/>
+            <Label styleClass="leyenda-emparejado" text="&#10003;"/>
+            <Label styleClass="leyenda-texto" text="Emparejado"/>
+        </HBox>
+    </VBox>
 </VBox>

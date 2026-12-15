@@ -1,0 +1,239 @@
+/* ===== Bloques de memoria: estilos ===== */
+
+.raiz {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", "Arial", sans-serif;
+    -fx-background-color: #2a5bd7;
+}
+
+/* ----- Encabezado ----- */
+.encabezado {
+    -fx-background-color: linear-gradient(to bottom right, #15308a, #2a56cc);
+}
+
+.titulo {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.etiqueta-nivel {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.cerebro {
+    -fx-fill: transparent;
+    -fx-stroke: #60a5fa;
+    -fx-stroke-width: 2.4;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+.icono {
+    -fx-fill: white;
+}
+
+.icono-trazo {
+    -fx-fill: transparent;
+    -fx-stroke: white;
+    -fx-stroke-width: 1.7;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+/* Selector de nivel */
+.combo-nivel {
+    -fx-background-color: rgba(8, 24, 80, 0.55);
+    -fx-background-insets: 0;
+    -fx-background-radius: 18;
+    -fx-padding: 2 4 2 8;
+    -fx-cursor: hand;
+}
+
+.combo-nivel .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+/* Opciones de la lista desplegable: texto oscuro sobre fondo claro */
+.combo-nivel .list-view .list-cell,
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: white;
+    -fx-text-fill: #1e3a8a;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.combo-nivel .list-view .list-cell:filled:hover,
+.combo-nivel .list-view .list-cell:filled:selected,
+.combo-box-popup .list-view .list-cell:filled:hover,
+.combo-box-popup .list-view .list-cell:filled:selected {
+    -fx-background-color: #dbe6ff;
+    -fx-text-fill: #1e3a8a;
+}
+
+.combo-nivel .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-nivel .arrow-button .arrow {
+    -fx-background-color: white;
+}
+
+/* Botones de acción */
+.boton-primario,
+.boton-secundario {
+    -fx-background-insets: 0;
+    -fx-background-radius: 20;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 20 9 18;
+    -fx-graphic-text-gap: 9;
+    -fx-cursor: hand;
+}
+
+.boton-primario {
+    -fx-background-color: linear-gradient(to bottom, #d81b4c, #ae1040);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 6, 0, 0, 2);
+}
+
+.boton-primario:hover {
+    -fx-background-color: linear-gradient(to bottom, #ee2c5e, #c01448);
+}
+
+.boton-secundario {
+    -fx-background-color: rgba(255, 255, 255, 0.55), rgba(40, 80, 190, 0.85);
+    -fx-background-insets: 0, 1.5;
+    -fx-background-radius: 20, 19;
+}
+
+.boton-secundario:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.8), rgba(60, 100, 215, 0.9);
+}
+
+/* «Guardar partida» deshabilitado (selección pendiente o pausa) */
+.boton-secundario:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* ----- Cuerpo ----- */
+.cuerpo {
+    -fx-background-color: linear-gradient(to bottom, #8fb1f6, #5f8cec);
+}
+
+.barra-info {
+    -fx-background-color: rgba(230, 238, 255, 0.92);
+    -fx-background-radius: 16;
+    -fx-padding: 10 20 10 20;
+}
+
+.barra-info .label {
+    -fx-text-fill: #1e3a8a;
+    -fx-font-size: 15px;
+}
+
+.mensaje {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0b1b4a;
+    -fx-min-height: 26;
+}
+
+/* ----- Bloques (un Button por bloque) ----- */
+.bloque {
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 14, 12;
+    -fx-effect: dropshadow(gaussian, rgba(10, 30, 90, 0.25), 6, 0, 0, 2);
+}
+
+.bloque .simbolo {
+    -fx-font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", "Arial Unicode MS", sans-serif;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.bloque .marca {
+    -fx-font-family: "Segoe UI Symbol", "DejaVu Sans", sans-serif;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #16a34a;
+}
+
+/* Oculto */
+.bloque.oculto {
+    -fx-background-color: #adc3f4, linear-gradient(to bottom, #eaf0ff, #c9d9fc);
+}
+
+.bloque.oculto:hover {
+    -fx-background-color: #ffffff, linear-gradient(to bottom, #f6f9ff, #dbe6ff);
+}
+
+.bloque.oculto .simbolo {
+    -fx-text-fill: #1e3a8a;
+}
+
+/* Volteado (primer bloque elegido o par distinto durante la pausa) */
+.bloque.volteado {
+    -fx-background-color: #f09a9a, linear-gradient(to bottom, #fde8e8, #f8c9c9);
+}
+
+.bloque.volteado .simbolo {
+    -fx-text-fill: #dc2626;
+}
+
+/* Emparejado */
+.bloque.emparejado {
+    -fx-background-color: #6fd391, linear-gradient(to bottom, #e3fcea, #b9f1cd);
+    -fx-cursor: default;
+}
+
+.bloque.emparejado .simbolo {
+    -fx-text-fill: #111827;
+}
+
+/* ----- Leyenda ----- */
+.leyenda {
+    -fx-background-color: rgba(238, 243, 255, 0.95);
+    -fx-background-radius: 20;
+    -fx-padding: 7 22 7 14;
+}
+
+.leyenda-texto {
+    -fx-text-fill: #1e3a8a;
+    -fx-font-size: 14px;
+    -fx-padding: 0 14 0 0;
+}
+
+.leyenda-oculto,
+.leyenda-volteado,
+.leyenda-emparejado {
+    -fx-font-family: "Segoe UI Symbol", "DejaVu Sans", sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-min-width: 24;
+    -fx-min-height: 24;
+    -fx-background-radius: 7;
+}
+
+.leyenda-oculto {
+    -fx-background-color: #cddcfb;
+    -fx-text-fill: #1e3a8a;
+}
+
+.leyenda-volteado {
+    -fx-background-color: #f9cccc;
+    -fx-text-fill: #dc2626;
+}
+
+.leyenda-emparejado {
+    -fx-background-color: #bdf0cf;
+    -fx-text-fill: #16a34a;
+}
